@@ -1,6 +1,4 @@
 <?php
-/* Unsent · front controller. Every page is reached as index.php?p=<name>.
-   Order: config -> helpers -> bootstrap (session, data, current user) -> POST actions -> guards -> page -> footer. */
 define('ROOT', __DIR__);
 require ROOT . '/config/config.php';
 require ROOT . '/config/database.php';
@@ -29,8 +27,6 @@ if ($p == 'admin' && isset($_GET['export'])) {
 $L = $me ? array_values(array_filter($d['letters'], fn($l) => is_owner($l, $me['email']))) : [];
 usort($L, fn($a, $b) => strtotime($b['date']) <=> strtotime($a['date']));
 
-
-/* ?p= name => page file */
 $ROUTES = [
     'signin'  => isset($_GET['new']) ? 'register.php' : 'login.php',
     'recover' => 'forgot-password.php',

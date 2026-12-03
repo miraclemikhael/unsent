@@ -1,0 +1,36 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to MacBook Docker
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: [self-hosted, macOS, X64]
+
+    steps:
+      - name: Update Unsent source code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          cd /Users/zaskiazunnurain/devilbox/data/www/unsent/htdocs/unsent
+
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')" fetch origin "$DEPLOY_SHA"
+          git reset --hard FETCH_HEAD
+
+      - name: Rebuild and restart app
+        run: |
+          set -euo pipefail
+          cd /Users/zaskiazunnurain/devilbox/data/www/unsent/htdocs/unsent
+
+          docker compose up -d --build app
+          docker compose ps

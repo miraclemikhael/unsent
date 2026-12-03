@@ -103,3 +103,4 @@ Every table has `created_at` and `updated_at` columns (MySQL fills them in by it
 - `letters`: `written_at` (exact time). `moods`: `logged_at` (exact time).
 - `deleted_log`: what was deleted (users, letters) and when.
 Upgrade an old database by running `upgrade_timestamps.sql` once in HeidiSQL.
+Run with Docker: docker compose up -d --build

@@ -2,3 +2,5 @@ uploads/
 *.sql
 !config/schema.sql
 config/data.json
+.env
+.DS_Store

@@ -1,4 +1,5 @@
 # Unsent 💌
+
 ### A Private Space for Your Unsent Thoughts
 
 **Unsent** is a digital journaling application designed to provide a safe, private, and comfortable space for people to express their thoughts, emotions, and words they may not be ready to share with others.
@@ -21,6 +22,7 @@ Rather than functioning as a traditional messaging application, Unsent focuses o
 Unsent aims to make emotional expression more accessible by providing a digital space where users can process their thoughts and feelings through writing.
 
 The project focuses on:
+
 - Encouraging self-reflection and emotional expression.
 - Providing an alternative to sending messages directly.
 - Creating a comfortable and intuitive journaling experience.
@@ -46,6 +48,7 @@ The application is developed as part of a web application development project, w
 ## 🔮 Future Improvements
 
 Potential improvements for Unsent include:
+
 - Enhanced letter organization and search.
 - Additional personalization options.
 - Improved writing and journaling interactions.
@@ -66,7 +69,7 @@ This project is developed for educational purposes. Add a license if you intend 
 
 ---
 
-*Some words are easier to write than to say. Unsent gives them a place to exist.* 💙
+_Some words are easier to write than to say. Unsent gives them a place to exist._ 💙
 
 ## 🗂️ File map (for beginners)
 
@@ -98,12 +101,12 @@ MySQL login is set at the top of `config/database.php` (Laragon default: root, n
 Every table has `created_at` and `updated_at` columns (MySQL fills them in by itself). `updated_at` only changes when a row really changes.
 
 ### Times recorded
+
 - Every table: `created_at`, `updated_at`.
 - `users`: `last_login_at`, `last_logout_at`, `password_changed_at`.
 - `letters`: `written_at` (exact time). `moods`: `logged_at` (exact time).
 - `deleted_log`: what was deleted (users, letters) and when.
-Upgrade an old database by running `upgrade_timestamps.sql` once in HeidiSQL.
-Run with Docker: docker compose up -d --build
+  Upgrade an old database by running `upgrade_timestamps.sql` once in HeidiSQL.
+  Run with Docker: docker compose up -d --build
 
-
-update readme.md 2
+update readme.md tes

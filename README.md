@@ -106,4 +106,4 @@ Upgrade an old database by running `upgrade_timestamps.sql` once in HeidiSQL.
 Run with Docker: docker compose up -d --build
 
 
-update readme.md
+update readme.md 2
